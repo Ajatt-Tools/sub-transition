@@ -159,8 +159,7 @@ local main = (function()
             end
             init_done = true
         else
-            transitions.reset()
-            transitions.check_sub()
+            transitions.handle_file_change()
         end
     end
     return fn

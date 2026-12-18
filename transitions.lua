@@ -121,6 +121,16 @@ local function check_sub()
     end
 end
 
+--- Recheck subtitles on a new file only while the subtitle observers are active.
+--- Otherwise a speedup can outlive the gap because no observer sees the next line.
+--- https://mpv.io/manual/stable/#list-of-events
+local function handle_file_change()
+    if self.enabled then
+        reset_transition()
+        check_sub()
+    end
+end
+
 local function toggle_enabled(val)
     self.enabled = val or not self.enabled
     if self.enabled then
@@ -164,6 +174,5 @@ return {
     toggle_fast_forward = toggle_fast_forward,
     toggle_skip_immediately = toggle_skip_immediately,
     status = status,
-    reset = reset_transition,
-    check_sub = check_sub,
+    handle_file_change = handle_file_change,
 }
