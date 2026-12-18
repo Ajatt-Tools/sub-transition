@@ -57,6 +57,12 @@ N script-binding sub_transition_menu_open
 
 Note that only one transition mode can be active at a time (either fast-forward or instant skip).
 
+### Playlist playback
+
+With `start_enabled=no`, transitions stay off across playlist entries until you turn them on.
+If you toggle transitions during playback, that choice carries over to the next file.
+While transitions are off, the script leaves playback speed unchanged when a new file starts.
+
 ### Key bindings (with menu open)
 
 * `Esc` or `q` closes the menu.
